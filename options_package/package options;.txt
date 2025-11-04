@@ -1,0 +1,111 @@
+ package options;
+  import credentials.*;
+  import welcome.*;
+
+  import java.util.Scanner;
+  interface Items_imp {
+
+      abstract void view_all_sources();
+  	 
+  	abstract void view_books();
+  	abstract void add_books();
+  	abstract void return_books();
+  	abstract void viewUpdates();
+  	abstract void exit();
+  	
+  }
+   public class Options implements Items_imp     
+    { 	   
+  	   static Scanner sc=new Scanner(System.in); 	
+  	   public static int booksCount=0;
+   	
+  	public void view_books()
+  	{ 		
+  				Welcome.viewBooksImplementation(); 			
+  	}
+  	
+  	public void add_books()
+  	{		
+  		Welcome.addBooksImplementation(); 			
+  	}
+  		
+  	public void return_books()
+  	{
+  		Welcome.returnBooksImplementation();		
+  	}
+  	
+  	public void viewUpdates()
+  	{		
+  		System.out.println("1..COMPUTER SCIENCE BOOKS WERE ADDED INTO LIBRARY(NEW EDITION)\n"+"2..ELECTRONICS FOURTH YEAR SUBJECT ALL BOOKS ADDED INTO LIBRARY(NEW EDITION)");
+  		Welcome.welcomeMethod();
+  	}
+  	
+  	public void exit()
+  	{
+  		System.exit(0);
+  	}
+  	
+  	public void view_all_sources()
+  	{
+  		try {
+  		
+   		System.out.println("1.VIEW BOOKS");
+  		System.out.println("2.ADD BOOKS");
+  		System.out.println("3.RETURN BOOKS");
+  		System.out.println("4.VIEW UPDATES");
+  		System.out.println("5.EXIT");
+  	  		
+  		 int select=sc.nextInt();
+  		 
+  		 if(select<=0||select>5)
+  		 {
+  			 System.out.println("enter only given options");
+  			 view_all_sources();
+  		 }
+  		 else
+  		 {
+  		
+  		
+	  		switch(select)
+	  		{
+	  		case 1:
+	  			view_books();
+	  			break;
+	  			
+	  			
+	  		case 2:
+	  			add_books();
+	  			break;
+	  			
+	  			
+	  			
+	  		case 3:
+	  			return_books();
+	  			break;
+	  			
+	  			
+	  		case 4:
+	  			viewUpdates();
+	  			break;
+	  			
+	  			
+	  		case 5:
+	  			Welcome.welcomeMethod();
+	  			break;
+	  			
+	  			
+	  		}
+  		}
+ 	
+  	
+  	}
+  	catch(Exception e)
+  	{
+  		System.out.println("ENTER CORRECT TYPE OF DATA");
+  		sc.nextLine();
+  		view_all_sources();
+  	}
+  	
+  }
+    }
+    

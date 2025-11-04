@@ -1,0 +1,782 @@
+
+
+
+package welcome;
+import credentials.Credentials;
+
+import options.*;
+
+import java.awt.SystemColor;
+import java.util.*;
+
+import javax.annotation.processing.SupportedSourceVersion;
+
+public class Welcome
+{
+	//storage area============
+	
+	public static int bookarraycount2=0;
+	public static int bookarraycount3=0;
+	public static int bookarraycount4=0;
+	public static int bookarraycount5=0;
+	public static int bookarraycount6=0;
+	public static int bookarraycount7=0;
+	
+	
+	public static String[]userBook2=new String[20];
+	public static String[]userBook3=new String[20];
+	public static String[]userBook4=new String[20];
+	public static String[]userBook5=new String[20];
+	public static String[]userBook6=new String[20];
+	public static String[]userBook7=new String[20];
+	
+	//storage area============
+	
+	static Scanner sc=new Scanner(System.in);
+	static Options items=new Options(); 
+	public static int failCount=0;
+	public static int viewBooksFailCount=0;
+	public static Credentials[] users_objects=new Credentials[20];		
+	public  static int userCount=1; //0,1 are demo users,so loop starts up to this varable,so that loop can execute 1,2 demos,if i put 0 ,in login validation,if we recall the demo objects re assign
+	public static int booksCount=0;	
+	public static String lastUser;  //to find which user is currently using the program and we do all operations using reference of this
+			
+	public  static void welcomeMethod()
+	{		
+	 try {
+		 
+		 New_User.exceptionCount=0;
+		 
+		System.out.println();
+		System.out.println("Welcome to library management system");  
+		System.out.println();
+		System.out.println("	     1.LOGIN");
+		System.out.println("		2.NEW USER");
+		System.out.println("		3.EXIT");
+		int userInput=sc.nextInt();
+		
+		if(userInput>=1 && userInput<=3)
+		{
+			switch(userInput)
+			{
+			case 3:
+				System.out.println("Thank you...You are Exited!!!");
+				welcomeMethod();
+				break;
+			   
+			case 1:
+				
+				Login login=new Login();
+				login.loginValidation();
+				break;
+					
+			case 2:
+				
+				New_User newUser_object=new New_User();
+				newUser_object.new_user_validation();
+				break;
+			}
+	    }
+		else
+		{
+			System.out.println("Enter only existed resourses ");
+			welcomeMethod();
+		}
+	 }
+	 catch(Exception e)
+	 {
+		 System.out.println("ENTER ONLY INTEGER VALUES");
+			sc.nextLine();
+			welcomeMethod();
+	 }
+		
+	}
+		
+	public static void addBooksImplementation()
+	{
+		int namesInvalidCount=0;		
+		System.out.println("NAME OF THE BOOK");
+		String bookName=sc.next();
+		
+			while(bookName.length()<3 || !bookName.matches("[a-zA-Z]+"))//if name is less than 3 characters or name doesnot contain a-z it will enter into it
+			{
+				namesInvalidCount++;
+				if(namesInvalidCount<3)
+				{
+				System.out.println("ENTER CORRECT NAME");
+				bookName=sc.next();
+				}
+				else
+				{
+					System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+					items.view_all_sources();
+				}
+			}
+		
+		System.out.println("AUTHER");
+		String autherName=sc.next();
+			while(autherName.length()<3 || !autherName.matches("[a-zA-Z]+"))
+			{
+				if(namesInvalidCount<3)
+				{
+				System.out.println("ENTER CORRECT NAME");
+				autherName=sc.next();
+				}
+				else
+				{
+					System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+					items.view_all_sources();
+				}
+			}
+			
+		System.out.println("publisher");
+		String publisherName=sc.next();
+			while(publisherName.length()<3  || !publisherName.matches("[a-zA-Z]+"))
+			{
+				
+				if(namesInvalidCount<3)
+				{
+				System.out.println("ENTER CORRECT NAME");
+				publisherName=sc.next();
+				}
+				else
+				{
+					System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+					items.view_all_sources();
+				}
+			}
+			
+		
+		System.out.println("enter user ID again");//with name we find obj on a particular person
+		String viewingNam=sc.next();
+		
+		if(viewingNam.equals(lastUser))
+		{
+	
+		boolean status=false;
+		
+		for(int i=0;i<2;i++)		//checks whether he adding books to admins 
+		{	
+			if((users_objects[i].getId()).equals(viewingNam))
+				{
+					if(i==0||i==1)
+					{
+			        	System.out.println("THEY ARE ADMINS YOU CANT ADD BOOKS");
+						items.view_all_sources();
+						break;
+					}
+				
+				}
+		}
+	
+		for(int i=2;i<=Welcome.userCount;i++)		//whi i=2 is 0,1 are default admins
+			{	
+				
+				if((users_objects[i].getId()).equals(viewingNam))
+					{
+								
+					        status=true;
+					               
+							if(i==2)
+							{
+								
+								userBook2[bookarraycount2]=bookarraycount2+".."+"   "+bookName+"          "+ autherName+"       "+ publisherName;
+								System.out.println("BOOKS SUCCESSFULLY ADDED");
+								bookarraycount2++;
+								Options.booksCount++;
+								items.view_all_sources();
+								break;
+							}
+							if(i==3)
+							{
+								System.out.println("i==3");
+								userBook3[bookarraycount3]=bookarraycount3+".."+"   "+bookName+"          "+ autherName+"       "+ publisherName;
+								System.out.println("BOOKS SUCCESSFULLY ADDED");
+								bookarraycount3++;
+								Options.booksCount++;
+								items.view_all_sources();
+								break;
+							}
+							
+							
+							if(i==4)
+							{
+								System.out.println("i==4");
+								userBook4[bookarraycount4]=bookarraycount4+".."+"   "+bookName+"          "+ autherName+"       "+ publisherName;
+								System.out.println("BOOKS SUCCESSFULLY ADDED");
+								bookarraycount4++;
+								Options.booksCount++;
+								items.view_all_sources();
+								break;
+							}
+							if(i==5)
+							{
+								System.out.println("i==5");
+								userBook5[bookarraycount5]=bookarraycount5+".."+"   "+bookName+"          "+ autherName+"       "+ publisherName;
+								System.out.println("BOOKS SUCCESSFULLY ADDED");
+								bookarraycount5++;
+								Options.booksCount++;
+								items.view_all_sources();
+								break;
+							}
+							if(i==6)
+							{
+								System.out.println("i==6");
+								userBook6[bookarraycount6]=bookarraycount6+".."+"   "+bookName+"          "+ autherName+"       "+ publisherName;
+								System.out.println("BOOKS SUCCESSFULLY ADDED");
+								bookarraycount6++;
+								Options.booksCount++;
+								items.view_all_sources();
+								break;
+							}
+							if(i==7)
+							{
+								System.out.println("i==7");
+								userBook7[bookarraycount7]=bookarraycount7+".."+"   "+bookName+"          "+ autherName+"       "+ publisherName;
+								System.out.println("BOOKS SUCCESSFULLY ADDED");
+								bookarraycount7++;
+								Options.booksCount++;
+								items.view_all_sources();
+								break;
+							}
+					
+					}
+				
+				if(status)	//if status is false it enter into it
+					{
+							failCount++;
+							System.out.println("name doesnt match ");
+							if(failCount>2)
+							{
+								System.out.println("YOU ENTER WRONT MORE THAN 2 TIMES SO EXITING.....");
+								welcomeMethod();
+							}
+							addBooksImplementation();
+					}
+			}
+		}
+		else
+		{
+			System.out.println("ID mismatch");
+			items.view_all_sources();
+		}
+	}
+		
+	//=================
+	
+	public static void viewBooksImplementation()
+	{
+		
+		System.out.println("enter user Id again");
+		String viewingName=sc.next();
+		
+		
+		if(viewingName.equals(lastUser))			
+		{
+			boolean viewBooksStatus=false;
+			
+			for(int i=0;i<2;i++)		
+			{	
+				if((users_objects[i].getId()).equals(viewingName))		//checks if he viewing books of admins
+					{
+						if(i==0||i==1)
+						{
+				        	System.out.println("THEY ARE ADMINS YOU CANT ADD AND VIEW BOOKS");
+							items.view_all_sources();
+							break;
+						}
+					
+					}
+			}
+			
+				
+		if(Options.booksCount>=1)
+		{
+			
+			System.out.println( "S/NO   "+"	NAME	"+ "AUTHER	"+ "PUBLISHER");
+			
+			for(int i=2;i<=Welcome.userCount;i++)
+			{	
+				if((users_objects[i].getId()).equals(viewingName))
+					{
+					
+						viewBooksStatus=true;
+						
+						if(i==2)
+						{
+							for(int j=0;j<bookarraycount2;j++)
+							{
+								System.out.println(userBook2[j]);
+								viewBooksStatus=true;
+							}						
+						}
+						if(i==3)
+						{
+							for(int j=0;j<bookarraycount3;j++)
+							{
+								System.out.println(userBook3[j]);
+								viewBooksStatus=true;								
+							}
+						}
+						
+						if(i==4)
+						{
+							for(int j=0;j<bookarraycount4;j++)
+							{
+								System.out.println(userBook4[j]);
+								viewBooksStatus=true;								
+							}
+						}
+							items.view_all_sources();										
+					}
+				
+			}
+			if(viewBooksStatus)
+			{
+				System.out.println("WRONG USER NAME");
+				viewBooksFailCount++;
+				
+				if(viewBooksFailCount>2)
+				{
+					System.out.println("YOU ENTER WRONT MORE THAN 2 TIMES SO EXITING.....");
+					welcomeMethod();	
+				}
+				viewBooksImplementation();
+			}
+		}
+		
+		else
+		{
+			System.out.println("NO ADDED BOOKS");
+			items.view_all_sources();
+		}
+		}
+		else
+		{
+			System.out.println("ID mismatch");
+			items.view_all_sources();
+		}
+				
+	}				
+				
+	public static void returnBooksImplementation()
+	{
+		try
+		{	
+		int statusCheck=0;
+		System.out.println("PLEASE RE ENTER YOUR Id TO VERIFY......");
+		String uName=sc.next();
+		
+		if(uName.equals(lastUser))
+		{			
+			for(int i=0;i<2;i++)		
+			{	
+				if((users_objects[i].getId()).equals(uName))
+					{
+						if(i==0||i==1)
+						{
+				        	System.out.println("THEY ARE ADMINS YOU CANT ADD AND VIEW BOOKS");
+							items.view_all_sources();
+							break;
+						}
+					
+					}
+			}
+			
+		
+		for(int i=2;i<=Welcome.userCount;i++)//if i=0 user not matchsd
+		{	
+			
+		 if(i>1) {
+			if((users_objects[i].getId()).equals(uName))
+				{
+					
+						statusCheck++;
+					System.out.println("enter serial number of book you want to return");
+					int deletBook=sc.nextInt();	
+					if(i==2)
+					{
+						if(deletBook<bookarraycount2)
+						{
+							userBook2[deletBook]="This book was returned";
+						}
+						else
+						{
+							System.out.println("NO BOOK FOUND WITH THAT SERIAL NUMBER");
+						}
+
+					}
+					if(i==3)
+					{
+						if(deletBook<bookarraycount3)
+						{
+							userBook3[deletBook]="This book was returned";
+						}
+						else
+						{
+							System.out.println("NO BOOK FOUND WITH THAT SERIAL NUMBER");
+						}
+					}
+					if(i==4)
+					{
+						if(deletBook<bookarraycount4)
+						{
+							userBook4[deletBook]="This book was returned";
+						}
+						else
+						{
+							System.out.println("NO BOOK FOUND WITH THAT SERIAL NUMBER");
+						}
+					}
+					if(i==5)
+					{
+						if(deletBook<bookarraycount5)
+						{
+							userBook5[deletBook]="This book was returned";
+						}
+						else
+						{
+							System.out.println("NO BOOK FOUND WITH THAT SERIAL NUMBER");
+						}
+					}
+					if(i==6)
+					{
+						if(deletBook<bookarraycount6)
+						{
+							userBook6[deletBook]="This book was returned";
+						}
+						else
+						{
+							System.out.println("NO BOOK FOUND WITH THAT SERIAL NUMBER");
+						}
+					}
+					if(i==7)
+					{
+						if(deletBook<bookarraycount7)
+						{
+							userBook7[deletBook]="This book was returned";
+						}
+						else
+						{
+							System.out.println("NO BOOK FOUND WITH THAT SERIAL NUMBER");
+						}
+					}
+					
+					items.view_all_sources();
+				}
+		 }
+			
+		}
+				if(statusCheck>1)
+					
+				{
+					System.out.println("Name doesnt match");
+					items.view_all_sources();
+				}
+		}
+		else
+		{
+			System.out.println("entered wrong id please proceed again");
+			items.view_all_sources();
+			
+		}
+				
+		}
+		catch(Exception e)
+		{
+			System.out.println("enter only integer type of values");
+			sc.nextLine();
+			items.view_all_sources();
+		}
+			
+		  }
+	
+	//program start from here
+	public static void main(String[]args)
+	{
+		
+		Welcome welcome=new Welcome();
+		welcome.welcomeMethod();
+	}
+}
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+class Login extends Welcome  
+{
+	
+	static {
+		users_objects[0]=new Credentials("sunny",8790261664.0,"v.sannith12@gmail.com","21s41a04h3");
+		users_objects[1]=new Credentials("bunny",8897614287.0,"v.sannith12@gmail.com","21s41a04h3");
+		}
+	
+	public  void loginValidation()
+	{
+		int loginFailCount=0;
+		
+		try {
+			
+			System.out.println("Enter your name:");
+			String name=sc.next();
+			
+			while(name.length()<3||name.contains(" ") ||!name.matches("[a-z]+"))
+				{
+					loginFailCount++;
+					if(loginFailCount<4)
+					{
+					System.out.println("Please enter valid name ");
+					name=sc.next();
+					}
+					else
+					{
+						System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+						welcomeMethod();
+					}
+				}
+				
+				
+					
+				    System.out.println("Enter your phone nunber:");
+				    double ph=sc.nextDouble();
+				    
+				    while (ph < 1000000000L || ph > 9999999999L) 
+				    {
+				    	loginFailCount++;
+						if(loginFailCount<4)
+						{
+				    	 System.out.println("Enter your phone nunber:");
+				    	 	ph=sc.nextDouble();
+						}
+						else
+						{
+							System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+							welcomeMethod();
+						}
+				    }
+				    
+				    System.out.println("Enter your Email:");
+				    String email=sc.next();
+				  
+				    while(email.length()<3 || !email.matches("[a-z0-9\\.]+@gmail.com$"))
+				    		{	
+						    	loginFailCount++;
+								if(loginFailCount<4)
+								{
+						    			System.out.println("Enter valid Email:");
+						    			email=sc.next();
+								}
+								else
+								{
+									System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+									welcomeMethod();
+								}
+				    		}
+				    
+				    System.out.println("Enter your id:");
+				    String id=sc.next();
+				    sc.nextLine();
+				    while(id.length()<2)
+				    {
+				    	loginFailCount++;
+						if(loginFailCount<4)
+						{
+				    	System.out.println("Enter your id again:");
+				    	id=sc.next();
+					    }
+						else
+						{
+							System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+							welcomeMethod();
+						}
+				    }
+				    
+				    
+				    lastUser=id;
+				    
+				    boolean found=false;
+				   
+	    
+			    //loop to check existed users
+			    
+			    for(int i=0;i<=userCount;i++)
+			    {
+			    	if((name.equals(users_objects[i].getUserName())) && (ph==(users_objects[i].getPhnumber())) && email.equals(users_objects[i].getEmail()) && id.equals(users_objects[i].getId()))
+			    	{
+			    		items.view_all_sources();
+			    		found=true;
+			    		break;
+			    	}
+			    }
+			    if(!found)
+			    {
+			    	System.out.println("user not found");
+			    	relogin();
+			    }  
+			}
+	
+			catch(Exception e)
+			{
+				System.out.println("enter only valid type credientals");
+				sc.nextLine();
+				loginFailCount++;
+				if(loginFailCount>2)
+				{
+					welcomeMethod();
+				}
+				else
+				loginValidation();
+			}
+	 }
+	
+	public void relogin()
+	{
+		
+		try {
+		System.out.println("1-EXIT    2-RE LOGIN");
+		int reEnterVar=sc.nextInt();
+		if(reEnterVar>0&&reEnterVar<=2)
+		{
+			if(reEnterVar==1)
+			{
+				welcomeMethod();
+			}
+			if(reEnterVar==2)
+			{
+				loginValidation();
+			}
+		}
+		else
+		{
+			System.out.println("PLEASE ENTER ONLY GIVEN OPTIONS");
+			relogin();
+		}
+	}
+		catch(Exception e)
+		{
+			sc.nextLine();
+			relogin();
+		}
+	}	
+}
+
+//==============================================================================================================
+
+class New_User extends Login
+{
+		
+	static int exceptionCount=0;
+	public void new_user_validation()
+	{		
+			int loginFailCount=0;			
+			try {
+				
+				System.out.println("Enter your name:");
+				String newName=sc.next();
+				
+				while(newName.length()<3||newName.contains(" ") ||!newName.matches("[a-z]+"))
+					{
+						loginFailCount++;
+						if(loginFailCount<4)
+						{
+						System.out.println("Please enter valid name");
+						newName=sc.next();
+						}
+						else
+						{
+							System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+							welcomeMethod();
+						}
+					}				
+					    System.out.println("Enter your phone nunber:");
+					    double newPh=sc.nextDouble();
+					    
+					    while (newPh < 1000000000L || newPh > 9999999999L) 
+					    {
+					    	loginFailCount++;
+							if(loginFailCount<4)
+							{
+					    	 System.out.println("Enter your phone nunber:");
+					    	 newPh=sc.nextDouble();
+							}
+							else
+							{
+								System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+								welcomeMethod();
+							}
+					    }
+					    
+					    System.out.println("Enter your Email:");
+					    String newEmail=sc.next();
+					  
+					    while(newEmail.length()<3 || !newEmail.matches("[a-z0-9\\.]+@gmail.com$"))
+					    		{	
+							    	loginFailCount++;
+									if(loginFailCount<4)
+									{
+							    			System.out.println("Enter valid Email:");
+							    			newEmail=sc.next();
+									}
+									else
+									{
+										System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+										welcomeMethod();
+									}
+					    		}
+					    
+					    System.out.println("Enter your id:");
+					    String newId=sc.next();
+					    sc.nextLine();
+					    while(newId.length()<2)
+					    {
+					    	loginFailCount++;
+							if(loginFailCount<4)
+							{
+					    	System.out.println("Enter your id again:");
+					    	newId=sc.next();
+						    }
+							else
+							{
+								System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+								welcomeMethod();
+							}
+					    }
+	
+		 boolean isThere=false;
+		    for(int i=0;i<=userCount;i++)
+		    {
+		    	if((newName.equals(users_objects[i].getUserName())) && (newPh==(users_objects[i].getPhnumber())) && newEmail.equals(users_objects[i].getEmail()) && newId.equals(users_objects[i].getId()))
+		    	{
+		    		System.out.println("USER ALREADY EXIST");
+		    		isThere=true;
+		    		welcomeMethod();
+		    		break;
+		    	}
+		    }
+			 if(!isThere)
+			 {
+				 userCount++;
+				 users_objects[userCount] =new Credentials(newName,newPh,newEmail,newId);
+				 lastUser=newId;
+				 System.out.println("NEW USER CREATED SUCCESSFULLY");
+				 items.view_all_sources();
+				
+			 }
+			 
+	   }
+	catch(Exception e)
+		{
+			System.out.println("PLEASE ENTER ONLY VALID TYPE OF VALUES");
+			sc.nextLine();
+			exceptionCount++;
+			if(exceptionCount>2)
+			{
+				System.out.println("YOU ENTERED WORNG MORE THAN TWO TIMES SO THE PAGE IS REDIRECTING TO MAIN PAGE!!!");
+				welcomeMethod();
+			}
+			else
+			{
+			new_user_validation();
+			}
+		}
+	}
+}
+
